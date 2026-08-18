@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mongo-s3-cdc-recovery"
+version = "0.1.0"
+description = "MongoDB snapshot and CDC ingestion to S3-compatible object storage"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "boto3>=1.35,<2",
+  "pymongo>=4.8,<5",
+]
+
+[project.optional-dependencies]
+dashboard = ["streamlit>=1.37,<2", "pandas>=2.2,<3"]
+dev = ["pytest>=8,<10"]
+
+[project.scripts]
+mongo-s3-cdc = "mongo_s3_cdc.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

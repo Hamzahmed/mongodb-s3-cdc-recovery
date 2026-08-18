@@ -1,0 +1,21 @@
+[
+  {
+    "collection_name": "customers",
+    "database_name": "portfolio",
+    "mongo_uri_env": "MONGO_URI",
+    "mode": "stream",
+    "timestamp_field": "updated_at",
+    "initial_batch_size": 500,
+    "cdc_batch_size": 100,
+    "flush_interval_seconds": 30
+  },
+  {
+    "collection_name": "reference_data",
+    "database_name": "portfolio",
+    "mongo_uri_env": "MONGO_URI",
+    "mode": "batch",
+    "timestamp_field": "updated_at",
+    "incremental": false,
+    "initial_batch_size": 500
+  }
+]

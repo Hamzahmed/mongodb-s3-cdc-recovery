@@ -1,0 +1,38 @@
+services:
+  mongo:
+    image: mongo:7
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    ports:
+      - "27018:27017"
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - mongo_data:/data/db
+
+  mongo-init:
+    image: mongo:7
+    depends_on:
+      mongo:
+        condition: service_healthy
+    volumes:
+      - ./scripts/init_mongo.js:/init_mongo.js:ro
+    entrypoint: ["bash", "-lc"]
+    command: >-
+      mongosh --host mongo:27017 /init_mongo.js
+    restart: "no"
+
+  pipeline:
+    build: .
+    env_file: .env
+    depends_on:
+      mongo-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    volumes:
+      - ./data:/workspace/data
+
+volumes:
+  mongo_data:
